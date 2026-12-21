@@ -3,39 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yeni Yılımız Kutlu Olsun Ailem!</title>
+  <title>Canım Annem</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-0: #06070c;
-      --bg-1: #160912;
-      --card: rgba(18, 19, 28, 0.8);
-      --border: rgba(255, 255, 255, 0.13);
+      --bg-0: #0a070c;
+      --bg-1: #1c0b16;
+      --card: rgba(24, 15, 24, 0.78);
+      --border: rgba(255, 210, 225, 0.16);
       --accent: #e11d48;
       --accent-2: #fb7185;
       --gold: #fde68a;
-      --text: #f8fafc;
-      --muted: #cbd5e1;
+      --text: #fff7f9;
+      --muted: #e2cfd6;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      min-height: 100%;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
 
     body {
       font-family: "Outfit", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 10%, rgba(225, 29, 72, 0.25), transparent 45%),
-        radial-gradient(circle at 18% 82%, rgba(253, 230, 138, 0.1), transparent 40%),
-        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-0) 62%, #030407 100%);
+        radial-gradient(circle at 50% 10%, rgba(225, 29, 72, 0.28), transparent 46%),
+        radial-gradient(circle at 80% 85%, rgba(253, 230, 138, 0.12), transparent 40%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-0) 65%, #050306 100%);
       color: var(--text);
       display: flex;
       align-items: center;
@@ -45,7 +38,7 @@
       overflow-x: hidden;
     }
 
-    #snow {
+    #particles {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -58,7 +51,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 740px;
+      max-width: 700px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 30px;
@@ -67,8 +60,8 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       box-shadow:
-        0 28px 70px rgba(0, 0, 0, 0.75),
-        0 0 0 1px rgba(225, 29, 72, 0.15) inset;
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(251, 113, 133, 0.14) inset;
     }
 
     .badge {
@@ -77,35 +70,47 @@
       gap: 8px;
       padding: 7px 16px;
       border-radius: 999px;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(251, 113, 133, 0.42);
+      background: rgba(225, 29, 72, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.45);
       color: #fecdd3;
       font-size: 0.9rem;
       font-weight: 600;
       margin-bottom: 20px;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
+    .avatar-wrap {
+      display: none;
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 20px;
       border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 12px var(--gold);
+      padding: 4px;
+      background: linear-gradient(135deg, var(--gold), var(--accent));
+      box-shadow: 0 14px 35px rgba(225, 29, 72, 0.35);
+    }
+
+    .avatar-wrap.visible { display: block; }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+      font-size: clamp(2.1rem, 5vw, 3rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.12;
+      line-height: 1.15;
       margin-bottom: 14px;
-      background: linear-gradient(135deg, #ffffff 25%, var(--gold) 100%);
+      background: linear-gradient(135deg, #ffffff 30%, #fda4af 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .lead {
-      max-width: 560px;
+      max-width: 540px;
       margin: 0 auto 26px;
       color: var(--muted);
       font-size: 1.06rem;
@@ -113,60 +118,30 @@
       font-weight: 300;
     }
 
-    .countdown {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 26px;
-    }
-
-    .cd-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(253, 230, 138, 0.22);
-      border-radius: 18px;
-      padding: 14px 10px;
-    }
-
-    .cd-box strong {
-      display: block;
-      font-size: 1.65rem;
-      font-weight: 800;
-      color: var(--gold);
-      line-height: 1.1;
-    }
-
-    .cd-box span {
-      font-size: 0.78rem;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .wishes {
+    .cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 28px;
-      text-align: left;
     }
 
-    .wish-card {
+    .tile {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 18px;
-      padding: 16px;
+      padding: 16px 12px;
     }
 
-    .wish-card h3 {
-      color: #fda4af;
-      font-size: 0.96rem;
-      margin-bottom: 6px;
+    .tile strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.98rem;
+      margin-bottom: 4px;
     }
 
-    .wish-card p {
-      color: #cbd5e1;
-      font-size: 0.88rem;
-      line-height: 1.55;
+    .tile span {
+      color: #d6c5cc;
+      font-size: 0.85rem;
     }
 
     .actions {
@@ -196,9 +171,9 @@
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 14px 22px;
       border-radius: 16px;
       font-family: inherit;
@@ -208,15 +183,24 @@
       transition: background 0.18s ease;
     }
 
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .notes-panel {
+      display: none;
+      margin-top: 26px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(253, 230, 138, 0.24);
+      border-radius: 20px;
+      padding: 20px;
     }
 
-    .footer {
-      margin-top: 26px;
-      font-size: 0.86rem;
-      color: #64748b;
-    }
+    .notes-panel.open { display: block; }
+    .notes-panel h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 12px; }
+    .notes-panel ul { list-style: none; display: grid; gap: 10px; color: #f1e6ea; font-size: 0.96rem; line-height: 1.55; }
+    .notes-panel li::before { content: "♥ "; color: var(--accent-2); }
+
+    .footer { margin-top: 26px; font-size: 0.85rem; color: #9c8690; }
 
     .backdrop {
       position: fixed;
@@ -230,90 +214,82 @@
       z-index: 20;
     }
 
-    .backdrop.open {
-      display: flex;
-    }
+    .backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 480px;
-      background: #13131c;
-      border: 1px solid rgba(253, 230, 138, 0.4);
+      max-width: 470px;
+      background: #170e16;
+      border: 1px solid rgba(251, 113, 133, 0.4);
       border-radius: 24px;
       padding: 34px 28px;
       text-align: center;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
     }
 
-    .modal h2 {
-      color: var(--gold);
-      font-size: 1.65rem;
-      margin-bottom: 12px;
-    }
+    .modal h2 { color: var(--gold); font-size: 1.65rem; margin-bottom: 12px; }
+    .modal p { color: #f1e6ea; line-height: 1.75; margin-bottom: 24px; }
 
-    .modal p {
-      color: #e2e8f0;
-      line-height: 1.75;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 640px) {
+    @media (max-width: 600px) {
       .shell { padding: 32px 20px; border-radius: 24px; }
-      .wishes { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <canvas id="snow"></canvas>
+  <canvas id="particles"></canvas>
 
   <main class="shell">
-    <div class="badge">
-      <span class="dot"></span>
-      Hoş Geldin 2027
+    <div class="badge">♥ İyi Ki Varsın Anneciğim</div>
+
+    <div class="avatar-wrap" id="avatarWrap">
+      <img id="momPhoto" src="anne.jpg" alt="Annem" />
     </div>
 
-    <h1>Yeni Yılımız Kutlu Olsun, Ailem!</h1>
+    <h1>Canım Annem, İyi Ki Benim Annemsin</h1>
     <p class="lead">
-      Birlikte paylaştığımız her sofra, her gülüş ve her omuz omuza an için şükürler olsun.
-      Yeni yıl evimize sağlık, bereket, huzur ve bolca neşe getirsin.
+      Her zaman arkamda durduğun, sevgini hiç eksiltmeden verdiğin ve bana evimizi
+      yuva yaptığın için sonsuz teşekkürler. Yüzün hep gülsün.
     </p>
 
-    <section class="countdown" aria-label="Yeni yıla geri sayım">
-      <div class="cd-box"><strong id="days">00</strong><span>Gün</span></div>
-      <div class="cd-box"><strong id="hours">00</strong><span>Saat</span></div>
-      <div class="cd-box"><strong id="minutes">00</strong><span>Dakika</span></div>
-      <div class="cd-box"><strong id="seconds">00</strong><span>Saniye</span></div>
-    </section>
-
-    <section class="wishes" aria-label="Yeni yıl dilekleri">
-      <div class="wish-card">
-        <h3>Sağlık</h3>
-        <p>Sevdiklerimizin yüzü hep gülsün, bedenimiz hiç yorulmasın.</p>
+    <section class="cards">
+      <div class="tile">
+        <strong>Sevgi</strong>
+        <span>Hiç bitmeyen en büyük güç</span>
       </div>
-      <div class="wish-card">
-        <h3>Huzur</h3>
-        <p>Evimizde her zaman sıcak bir çay, sakin bir akşam ve güven olsun.</p>
+      <div class="tile">
+        <strong>Emek</strong>
+        <span>Kelimelere sığmayan fedakârlık</span>
       </div>
-      <div class="wish-card">
-        <h3>Bereket</h3>
-        <p>Emeğimizin karşılığını aldığımız, güzel haberlerle dolu bir yıl olsun.</p>
+      <div class="tile">
+        <strong>Huzur</strong>
+        <span>Sesini duyunca geçen her yorgunluk</span>
       </div>
     </section>
 
     <div class="actions">
-      <button class="btn-primary" type="button" onclick="celebrate()">Yeni Yıl Sürprizi</button>
-      <button class="btn-ghost" type="button" onclick="burstOnly()">Konfeti Patlat</button>
+      <button class="btn-primary" type="button" onclick="openSurprise()">Sürpriz Notu Aç</button>
+      <button class="btn-ghost" type="button" onclick="toggleNotes()">Sana Küçük Notlar</button>
     </div>
 
-    <div class="footer">İyi ki varsınız, iyi ki ailemsiniz.</div>
+    <section class="notes-panel" id="notesPanel">
+      <h3>Senin İçin</h3>
+      <ul>
+        <li>Dünyadaki en güzel şey, her zaman dönebileceğim bir annemin olması.</li>
+        <li>Gülüşün evimizin en güzel ışığı.</li>
+        <li>Seni her şeyden çok seviyorum, iyi ki varsın!</li>
+      </ul>
+    </section>
+
+    <div class="footer">Tüm sevgimle hazırlandı.</div>
   </main>
 
   <div class="backdrop" id="backdrop" onclick="backdropClose(event)">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <h2 id="modalTitle">Nice Mutlu Yıllarımıza!</h2>
+      <h2 id="modalTitle">Seni Çok Seviyorum Anne</h2>
       <p>
-        Nerede olursak olalım, kalbimiz hep aynı sofrada. 2027 hepimize şans,
-        sağlık ve unutulmaz anılar getirsin. Yeni yılımız kutlu olsun!
+        Hayatımdaki en değerli insan sensin. Verdiğin her emek, her dua ve her
+        gülümseme için çok teşekkür ederim. İyi ki benim annemsin!
       </p>
       <button class="btn-ghost" type="button" onclick="closeModal()">Kapat</button>
     </div>
@@ -321,39 +297,23 @@
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <script>
-    function updateCountdown() {
-      const now = new Date();
-      const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
-      const diff = Math.max(0, target - now);
+    (function checkPhoto() {
+      const img = document.getElementById("momPhoto");
+      const wrap = document.getElementById("avatarWrap");
+      img.addEventListener("load", () => wrap.classList.add("visible"));
+      img.addEventListener("error", () => wrap.classList.remove("visible"));
+    })();
 
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const m = Math.floor((diff / (1000 * 60)) % 60);
-      const s = Math.floor((diff / 1000) % 60);
-
-      document.getElementById("days").textContent = String(d).padStart(2, "0");
-      document.getElementById("hours").textContent = String(h).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(m).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(s).padStart(2, "0");
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    function burstOnly() {
+    function openSurprise() {
+      document.getElementById("backdrop").classList.add("open");
       if (typeof window.confetti === "function") {
         window.confetti({
-          particleCount: 130,
-          spread: 85,
+          particleCount: 120,
+          spread: 80,
           origin: { y: 0.6 },
-          colors: ["#f43f5e", "#fde68a", "#fecdd3", "#ffffff"]
+          colors: ["#f43f5e", "#fda4af", "#fde68a", "#ffffff"]
         });
       }
-    }
-
-    function celebrate() {
-      document.getElementById("backdrop").classList.add("open");
-      burstOnly();
     }
 
     function closeModal() {
@@ -364,45 +324,49 @@
       if (e.target.id === "backdrop") closeModal();
     }
 
-    (function initSnow() {
-      const canvas = document.getElementById("snow");
+    function toggleNotes() {
+      document.getElementById("notesPanel").classList.toggle("open");
+    }
+
+    (function initParticles() {
+      const canvas = document.getElementById("particles");
       if (!canvas || !canvas.getContext) return;
       const ctx = canvas.getContext("2d");
-      let w = 0, h = 0, flakes = [];
+      let w = 0, h = 0, list = [];
 
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
-        flakes = Array.from({ length: 65 }, () => ({
+        list = Array.from({ length: 48 }, () => ({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 2.4 + 0.7,
-          vy: Math.random() * 0.7 + 0.25,
-          vx: (Math.random() - 0.5) * 0.35,
-          a: Math.random() * 0.55 + 0.2
+          r: Math.random() * 2 + 0.6,
+          vy: Math.random() * 0.45 + 0.15,
+          vx: (Math.random() - 0.5) * 0.22,
+          a: Math.random() * 0.45 + 0.2
         }));
       }
 
-      function tick() {
+      function frame() {
         ctx.clearRect(0, 0, w, h);
-        for (const f of flakes) {
+        for (const p of list) {
           ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(255, 248, 235, " + f.a + ")";
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 220, 232, " + p.a + ")";
           ctx.fill();
-          f.y += f.vy;
-          f.x += f.vx;
-          if (f.y > h + 8) {
-            f.y = -8;
-            f.x = Math.random() * w;
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > h + 6) {
+            p.y = -6;
+            p.x = Math.random() * w;
           }
         }
-        requestAnimationFrame(tick);
+        requestAnimationFrame(frame);
       }
 
       window.addEventListener("resize", resize);
       resize();
-      tick();
+      frame();
     })();
   </script>
 </body>
